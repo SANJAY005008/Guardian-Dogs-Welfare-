@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guardian Dogs Welfare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(to right, #2c3e50, #4ca1af);
+text-align:center;
+margin:0;
+padding:20px;
+color:white;
+}
+
+.container{
+background:white;
+color:black;
+max-width:420px;
+margin:auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1{
+color:#2c3e50;
+}
+
+img{
+width:200px;
+margin:15px 0;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin:6px 0;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#27ae60;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#219150;
+}
+
+.secondary{
+background:#2980b9;
+}
+
+.secondary:hover{
+background:#21618c;
+}
+
+.counter{
+margin-top:15px;
+font-weight:bold;
+color:#e74c3c;
+}
+
+.footer{
+margin-top:20px;
+font-size:14px;
+color:gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🐶 Guardian Dogs Welfare</h1>
+
+<p>Support street dogs with food & medical care</p>
+
+<img src="qr.png" id="qrImage">
+
+<p><b>UPI ID:</b> 8861312504@fam</p>
+
+<button class="secondary" onclick="downloadQR()">Save QR Code</button>
+
+<button class="secondary" onclick="copyUPI()">Copy UPI ID</button>
+
+<input type="text" id="name" placeholder="Enter your name (optional)">
+
+<p>Choose Donation Amount:</p>
+
+<button onclick="pay(100)">Donate ₹100</button>
+<button onclick="pay(200)">Donate ₹200</button>
+<button onclick="pay(500)">Donate ₹500</button>
+<button onclick="pay(1000)">Donate ₹1000</button>
+<button onclick="payAny()">Donate Any Amount</button>
+
+<div class="counter">
+Total Supporters: <span id="count">0</span>
+</div>
+
+<div class="footer">
+Thank you for helping innocent dogs 🐾
+</div>
+
+</div>
+
+<script>
+
+let upi="8861312504@fam";
+let count=0;
+
+function increaseCounter(){
+count++;
+document.getElementById("count").innerText=count;
+}
+
+function pay(amount){
+
+let name=document.getElementById("name").value || "Supporter";
+
+let link=`upi://pay?pa=${upi}&pn=Guardian%20Dogs%20Welfare&am=${amount}&cu=INR`;
+
+window.location.href=link;
+
+alert("Thank you "+name+"! After completing payment, your support saves lives 🐶");
+
+increaseCounter();
+}
+
+function payAny(){
+
+let name=document.getElementById("name").value || "Supporter";
+
+let link=`upi://pay?pa=${upi}&pn=Guardian%20Dogs%20Welfare&cu=INR`;
+
+window.location.href=link;
+
+alert("Thank you "+name+"! Please enter any amount in your UPI app 🐾");
+
+increaseCounter();
+}
+
+function downloadQR(){
+
+let image=document.getElementById("qrImage").src;
+
+let link=document.createElement('a');
+
+link.href=image;
+
+link.download="Guardian-Dogs-Welfare-QR.png";
+
+document.body.appendChild(link);
+
+link.click();
+
+document.body.removeChild(link);
+
+alert("QR Code saved successfully 📥");
+
+}
+
+function copyUPI(){
+
+navigator.clipboard.writeText(upi);
+
+alert("UPI ID copied: " + upi);
+
+}
+
+</script>
+
+</body>
+</html>
